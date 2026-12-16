@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: 安装说明与常见问题
-    url: https://github.com/Cottins-Vanilla/Claude-Niang-Community#常见问题
+    url: https://github.com/The-Scales-of-Themis/Claude-Niang#常见问题
     about: 先查看常见问题；仍无法解决时，请选择对应的问题模板。
+  - name: 维护状态与接手说明
+    url: https://github.com/The-Scales-of-Themis/Claude-Niang/blob/main/MAINTENANCE.md
+    about: 项目已暂停维护，等待新的维护者接手；查看迁移与交接说明。

@@ -4,15 +4,20 @@
   <p><strong>把 Claude 额度，放进桌面角色的气泡里。</strong></p>
   <p>点一下看额度与重置时间，打开用量管理看本机 Claude Code 用量；也可以换形象、写语录，让她跟着音乐跳动。</p>
   <p>
-    <a href="https://github.com/Cottins-Vanilla/Claude-Niang-Community/releases/tag/v2.1.3"><img src="https://img.shields.io/badge/Release-v2.1.3-D97757" alt="当前版本 2.1.3"></a>
-    <a href="https://github.com/Cottins-Vanilla/Claude-Niang-Community/actions/workflows/ci.yml"><img src="https://github.com/Cottins-Vanilla/Claude-Niang-Community/actions/workflows/ci.yml/badge.svg?branch=main" alt="自动检查状态"></a>
+    <a href="https://github.com/The-Scales-of-Themis/Claude-Niang/releases/tag/v2.1.3"><img src="https://img.shields.io/badge/Release-v2.1.3-D97757" alt="当前版本 2.1.3"></a>
+    <img src="https://img.shields.io/badge/%E7%BB%B4%E6%8A%A4%E7%8A%B6%E6%80%81-%E6%9A%82%E5%81%9C%E7%BB%B4%E6%8A%A4-9E9E9E" alt="维护状态：暂停维护">
+    <a href="https://github.com/The-Scales-of-Themis/Claude-Niang/actions/workflows/ci.yml"><img src="https://github.com/The-Scales-of-Themis/Claude-Niang/actions/workflows/ci.yml/badge.svg?branch=main" alt="自动检查状态"></a>
     <img src="https://img.shields.io/badge/Windows-10%20%2F%2011-0078D4" alt="面向 Windows 10 / 11">
   </p>
-  <p><a href="https://github.com/Cottins-Vanilla/Claude-Niang-Community/releases/download/v2.1.3/claude-niang-v2.1.3-windows.zip"><strong>下载 Windows 完整包</strong></a> · <a href="#下载与安装">安装说明</a> · <a href="https://github.com/Cottins-Vanilla/Claude-Niang-Community/releases/tag/v2.1.3">版本更新</a> · <a href="#常见问题">常见问题</a> · <a href="https://github.com/Cottins-Vanilla/Claude-Niang-Community/issues/new/choose">反馈问题</a></p>
+  <p><a href="https://github.com/The-Scales-of-Themis/Claude-Niang/releases/download/v2.1.3/claude-niang-v2.1.3-windows.zip"><strong>下载 Windows 完整包</strong></a> · <a href="#下载与安装">安装说明</a> · <a href="https://github.com/The-Scales-of-Themis/Claude-Niang/releases/tag/v2.1.3">版本更新</a> · <a href="#常见问题">常见问题</a> · <a href="https://github.com/The-Scales-of-Themis/Claude-Niang/issues/new/choose">反馈问题</a></p>
 </div>
 
+> [!WARNING]
+> **项目暂停维护，等待新的维护者接手。**
+> 因维护者账号受限及外部条件等特殊原因，项目自 2026-12-16 起暂停维护。现有版本、源码、标签和发布记录继续保留，但不再保证功能更新、接口适配或问题修复；Claude 接口或桌面端变化可能使现有版本失效。有意接手者请查看[维护状态与交接说明](MAINTENANCE.md)，并在 Issues 中留言。
+
 > [!NOTE]
-> **这是社区维护版。** 本仓库 fork 自 [The-Scales-of-Themis/Claude-Niang](https://github.com/The-Scales-of-Themis/Claude-Niang)（原 Gryphus-Triune/Claude-Niang）。原仓库停在 1.3.3，并已在首页注明后续版本在这里发布；社区版继续修复问题、增加功能，并保留原作者和所有贡献者的署名。版本号从 **2.0.0** 起步，和原版 1.x 区分。与原版的关系见[社区版说明](#社区版说明)。
+> **版本沿革：** 本仓库 1.3.3 及更早版本由原作者维护；2.0.0 起由社区维护版继续开发，曾使用独立的社区版仓库。社区版的代码、标签和发布记录已于 2026-12-16 迁回本仓库，原社区版仓库归档。原作者和所有贡献者的署名继续保留。
 
 <p align="center">
   <a href="docs/screenshot.png"><img src="docs/screenshot.png" alt="Claude 娘原生界面：角色上方的气泡显示 5 小时、每周剩余额度和重置时间；图中为示例数据" width="378"></a>
@@ -21,16 +26,16 @@
 
 **由你决定何时读取。** 额度只在你点击时读取，启动、恢复窗口、登录完成和自动语录都不会查询额度。唯一的例外是「重置后自动读取」：额度到重置时间后自动读一次，可以在右键「额度提醒」里关掉。读取本身不调用模型，无需 API Key；音乐只在本机分析，不保存也不上传。**非 Anthropic 官方产品。**
 
-## 最新版本：社区维护版
+## 当前版本
 
-| | 本仓库（原版） | 社区维护版 |
-|---|---|---|
-| 仓库 | The-Scales-of-Themis/Claude-Niang（原 Gryphus-Triune/Claude-Niang） | [Cottins-Vanilla/Claude-Niang-Community](https://github.com/Cottins-Vanilla/Claude-Niang-Community) |
-| 最新版本 | 1.3.3（2026-10-29），不再更新 | **2.1.3**（2026-12-06），后续版本都在这里发布 |
-| 下载 | 下文「下载与安装」（旧版） | [Releases 最新版](https://github.com/Cottins-Vanilla/Claude-Niang-Community/releases/latest) |
-| 问题反馈 | 新问题请提交到社区维护版 | [提交反馈](https://github.com/Cottins-Vanilla/Claude-Niang-Community/issues/new/choose) |
+| 项目 | 内容 |
+|---|---|
+| 最新版本 | **2.1.3**（2026-12-06） |
+| 下载 | [Releases 最新版](https://github.com/The-Scales-of-Themis/Claude-Niang/releases/latest) |
+| 维护状态 | **暂停维护**，等待新的维护者接手；见[维护状态与交接说明](MAINTENANCE.md) |
+| 问题反馈 | [提交反馈](https://github.com/The-Scales-of-Themis/Claude-Niang/issues/new/choose)；暂停维护期间可能无法及时处理 |
 
-**社区维护版相比 1.3.3 的主要变化**
+**社区版 2.x 相比 1.3.3 的主要变化**
 
 - **新增「用量管理」窗口**（右键角色 → 账户总览）：
   - 账户总览：每个组织一张额度卡片，本机 Claude Code 今日用量、会话、缓存命中和参考费用，最近 14 天走势。
@@ -38,16 +43,16 @@
   - 参考费用按 Claude API 公开价格估算，订阅不按 Token 计费，仅供参考。只读取本机 Claude Code 会话记录里的 Tokens 数字，不读取对话内容。
 - **修复杀毒软件误报**：计划任务正常时不再在「启动」文件夹创建快捷方式，并移除本安装位置留下的旧快捷方式。这个快捷方式会被部分杀毒软件按外形误报为 LNK 木马下载器（如 TrojanDownloader/LNK.Agent）。
 - **2.1.0 新增**：「关于 Claude娘」和自动检查更新、重置后自动读取、账户总览的对话分布。
-- 其余功能和 1.3.3 相同。完整更新记录见社区维护版的 [CHANGELOG](https://github.com/Cottins-Vanilla/Claude-Niang-Community/blob/main/CHANGELOG.md)。
+- 其余功能和 1.3.3 相同。完整更新记录见 [CHANGELOG](https://github.com/The-Scales-of-Themis/Claude-Niang/blob/main/CHANGELOG.md)。
 
-**从 1.3.3 升级到社区维护版**
+**从 1.3.3 升级到 2.x**
 
 1. 运行旧安装目录里的「停用Claude娘.cmd」。
-2. 从[社区维护版 Releases](https://github.com/Cottins-Vanilla/Claude-Niang-Community/releases/latest) 下载 Windows 完整包，**覆盖到原来的同一个文件夹**，保留 `claude-niang\installation.json`。
+2. 从 [Releases 最新版](https://github.com/The-Scales-of-Themis/Claude-Niang/releases/latest) 下载 Windows 完整包，**覆盖到原来的同一个文件夹**，保留 `claude-niang\installation.json`。
 3. 运行「安装Claude娘.cmd」。设置和登录保存在 `%LOCALAPPDATA%\ClaudeNiang`，升级后继续使用。
 4. 装过 Claude 桌面扩展的，再双击一次新版的 `.mcpb`。
 
-两个版本使用同一个数据目录和同一份开机启动登记，**不要同时安装原版和社区维护版**。
+1.x 与 2.x 使用同一个数据目录和同一份开机启动登记，**不要同时保留两个安装位置**。
 
 ## 可以做什么
 
@@ -65,7 +70,7 @@ Free 或部分组织可能没有额度窗口；挂件无法提供接口没有返
 
 ## 下载与安装
 
-**当前程序版本：2.1.3** · [版本说明](https://github.com/Cottins-Vanilla/Claude-Niang-Community/releases/tag/v2.1.3) · [完整更新记录](CHANGELOG.md)
+**当前程序版本：2.1.3** · [版本说明](https://github.com/The-Scales-of-Themis/Claude-Niang/releases/tag/v2.1.3) · [完整更新记录](CHANGELOG.md)
 
 本版把用量账本的「累计」改为「折线图」；2.1.2 修复了连续快速点角色时「按下」音效丢失的问题，2.1.0 新增了检查更新、重置后自动读取和账户总览的对话分布。首次使用请选择 Windows 完整包；对话扩展为可选项。
 
@@ -73,12 +78,12 @@ Free 或部分组织可能没有额度窗口；挂件无法提供接口没有返
 
 | 你要做什么 | 选择哪个文件 |
 |---|---|
-| 首次安装或更新挂件 | **[claude-niang-v2.1.3-windows.zip](https://github.com/Cottins-Vanilla/Claude-Niang-Community/releases/download/v2.1.3/claude-niang-v2.1.3-windows.zip)**，包含挂件和可选桌面扩展。 |
-| 已有挂件，只更新 Claude 对话扩展 | [claude-niang-usage.mcpb](https://github.com/Cottins-Vanilla/Claude-Niang-Community/releases/download/v2.1.3/claude-niang-usage.mcpb)，也可在完整包的“Claude桌面扩展”文件夹找到。[扩展安装说明](#在-claude-对话里问额度) |
-| 核对下载文件是否完整 | [SHA-256 校验文件](https://github.com/Cottins-Vanilla/Claude-Niang-Community/releases/download/v2.1.3/claude-niang-v2.1.3-windows.zip.sha256)，普通安装无需打开。 |
+| 首次安装或更新挂件 | **[claude-niang-v2.1.3-windows.zip](https://github.com/The-Scales-of-Themis/Claude-Niang/releases/download/v2.1.3/claude-niang-v2.1.3-windows.zip)**，包含挂件和可选桌面扩展。 |
+| 已有挂件，只更新 Claude 对话扩展 | [claude-niang-usage.mcpb](https://github.com/The-Scales-of-Themis/Claude-Niang/releases/download/v2.1.3/claude-niang-usage.mcpb)，也可在完整包的“Claude桌面扩展”文件夹找到。[扩展安装说明](#在-claude-对话里问额度) |
+| 核对下载文件是否完整 | [SHA-256 校验文件](https://github.com/The-Scales-of-Themis/Claude-Niang/releases/download/v2.1.3/claude-niang-v2.1.3-windows.zip.sha256)，普通安装无需打开。 |
 | 阅读或参与开发 | 仓库源码或发布页的 `Source code`；这些归档不包含构建好的桌面扩展。 |
 
-1. 点击上方 **Windows 完整包** 下载，或从 [2.1.3 发布页](https://github.com/Cottins-Vanilla/Claude-Niang-Community/releases/tag/v2.1.3) 的 Assets 选择同名 ZIP。
+1. 点击上方 **Windows 完整包** 下载，或从 [2.1.3 发布页](https://github.com/The-Scales-of-Themis/Claude-Niang/releases/tag/v2.1.3) 的 Assets 选择同名 ZIP。
 2. **完整解压**到以后不会移动的文件夹，例如 `%LOCALAPPDATA%\Programs\Claude娘额度挂件`。不要在压缩包里直接运行。
 3. 双击 **安装Claude娘.cmd**，按提示检查依赖并在 Claude 娘自己的登录窗口中登录 claude.ai。安装不需要管理员权限。
 4. 打开 Claude 桌面端主窗口，点右下角的角色或 **↻**。气泡出现读取时间和账号提供的额度窗口，就完成了。
@@ -206,7 +211,7 @@ Windows 10、ARM64、微软商店版 Claude、多屏和混合 DPI 仍需更多�
 
 ## 更新、搬家与卸载
 
-**更新**（包括从原版 1.x 更新到社区版）：先运行“停用Claude娘.cmd”，将新版本覆盖到**同一个文件夹**，保留原有 `claude-niang\installation.json`，再运行“安装Claude娘.cmd”。设置和登录保存在程序文件夹之外，会继续使用。如果装过桌面扩展，再双击一次新的 `.mcpb` 更新。
+**更新**（包括从 1.x 更新到 2.x）：先运行“停用Claude娘.cmd”，将新版本覆盖到**同一个文件夹**，保留原有 `claude-niang\installation.json`，再运行“安装Claude娘.cmd”。设置和登录保存在程序文件夹之外，会继续使用。如果装过桌面扩展，再双击一次新的 `.mcpb` 更新。
 
 **搬家**：先运行“停用Claude娘.cmd”，再把整个文件夹移到新位置并重新安装。避免同时保留两个已安装的副本，它们会争用同一份开机启动登记。
 
@@ -242,15 +247,17 @@ claude.ai 的网页接口不是公开 API，随时可能变化而失效。请遵
 | 旧版开机后出现空白 PowerShell 窗口 | 更新后双击一次“打开Claude娘.cmd”，重新登记隐藏启动。 |
 | 挂件消失、读取持续失败或音乐律动停止 | 查看 `%LOCALAPPDATA%\ClaudeNiang\state\logs\claude-niang.log`。 |
 
-仍有问题，请[提交反馈](https://github.com/Cottins-Vanilla/Claude-Niang-Community/issues/new/choose)，附上挂件版本、Windows 与 Node.js 版本、复现步骤及错误提示。发布日志前请去掉用户名、个人路径、邮箱和组织信息，勿上传 Cookie、登录文件或浏览器配置目录。
+仍有问题，请[提交反馈](https://github.com/The-Scales-of-Themis/Claude-Niang/issues/new/choose)，附上挂件版本、Windows 与 Node.js 版本、复现步骤及错误提示。项目暂停维护期间，处理可能延迟；[维护状态与交接说明](MAINTENANCE.md)记录了后续安排。发布日志前请去掉用户名、个人路径、邮箱和组织信息，勿上传 Cookie、登录文件或浏览器配置目录。
 
-## 社区版说明
+## 项目沿革与维护状态
 
-- **来源**：fork 自 [The-Scales-of-Themis/Claude-Niang](https://github.com/The-Scales-of-Themis/Claude-Niang)（原 Gryphus-Triune/Claude-Niang）的 1.3.3，保留完整的提交历史和原作者署名。原仓库停在 1.3.3，首页已注明后续版本在社区维护版发布。
-- **功能**：2.0.0 包含原版 1.3.3 的全部功能，另外新增用量管理窗口，并修复启动快捷方式被误报的问题。详见 [更新记录](CHANGELOG.md)。
-- **与原版共用数据**：社区版和原版使用同一个数据目录（`%LOCALAPPDATA%\ClaudeNiang`）和同一份开机启动登记，所以从原版更新后，设置和登录会继续使用。也因为这样，**不要同时安装原版和社区版**。
-- **旧版本下载**：1.3.3 及更早的版本在[原仓库的发布页](https://github.com/The-Scales-of-Themis/Claude-Niang/releases)。
-- **反馈**：社区版的问题请在[本仓库](https://github.com/Cottins-Vanilla/Claude-Niang-Community/issues/new/choose)反馈，不要提到原仓库。
+- **当前状态**：项目已暂停维护，等待新的维护者接手。因维护者账号受限及外部条件等特殊原因，无法继续依赖 Claude 进行开发、测试和发布；详见[维护状态与交接说明](MAINTENANCE.md)。
+- **来源**：本仓库原为 Gryphus-Triune 维护的 Claude 娘，1.3.3 及更早版本由原作者发布；2.0.0 起由社区维护版继续开发，曾迁至独立社区版仓库，并保留完整提交历史与署名。
+- **迁回**：2026-12-16，社区版仓库的 `main`、`v2.0.0`–`v2.1.3` 标签与 Releases 已迁回本仓库，原社区版仓库归档。
+- **功能**：2.0.0 包含 1.3.3 的全部功能，另外新增用量管理窗口，并修复启动快捷方式被误报的问题。详见 [更新记录](CHANGELOG.md)。
+- **共用数据**：1.x 与 2.x 使用同一个数据目录（`%LOCALAPPDATA%\ClaudeNiang`）和同一份开机启动登记，所以从 1.x 更新后，设置和登录会继续使用；不要同时保留两个安装位置。
+- **版本下载**：1.3.3 及更早版本，以及迁回的 2.x 版本，都在[本仓库 Releases](https://github.com/The-Scales-of-Themis/Claude-Niang/releases)。
+- **反馈**：暂停维护期间 Issue/PR 可能无法及时处理；愿意接手维护者请在[本仓库](https://github.com/The-Scales-of-Themis/Claude-Niang/issues/new/choose)提交说明。
 
 ## 版本号
 
@@ -266,7 +273,9 @@ claude.ai 的网页接口不是公开 API，随时可能变化而失效。请遵
 
 ## 开发与贡献
 
-测试、构建、提交检查和发布方法见 [CONTRIBUTING.md](CONTRIBUTING.md)。克隆后先运行一次 `git config core.hooksPath .githooks`，启用提交前检查：它会拦下临时文件、本机路径、私人邮箱和常见令牌。工作流配置在 `.github/workflows/`；实际运行结果以 [GitHub Actions](https://github.com/Cottins-Vanilla/Claude-Niang-Community/actions) 为准。
+项目目前暂停维护；以下测试、构建和发布规范保留，供接手维护者参考。当前维护安排见 [MAINTENANCE.md](MAINTENANCE.md)。
+
+测试、构建、提交检查和发布方法见 [CONTRIBUTING.md](CONTRIBUTING.md)。克隆后先运行一次 `git config core.hooksPath .githooks`，启用提交前检查：它会拦下临时文件、本机路径、私人邮箱和常见令牌。工作流配置在 `.github/workflows/`；实际运行结果以 [GitHub Actions](https://github.com/The-Scales-of-Themis/Claude-Niang/actions) 为准。
 
 `.claude/skills/` 里是本仓库的维护规范，写给 Claude Code 用，人工维护时同样适用：
 
@@ -280,7 +289,7 @@ claude.ai 的网页接口不是公开 API，随时可能变化而失效。请遵
 
 ## 项目来源与 Claude 适配
 
-Claude 娘基于 T7moris 与贡献者的 GPT-Niang 1.3.5 Windows 版开发，由 Gryphus-Triune 完成 Claude 适配并维护到 1.3.3；2.0.0 起由社区维护版继续开发。 [GPT-Niang 原仓库](https://github.com/T7moris/GPT-Niang)
+Claude 娘基于 T7moris 与贡献者的 GPT-Niang 1.3.5 Windows 版开发，由 Gryphus-Triune 完成 Claude 适配并维护到 1.3.3；2.0.0 起由社区维护版继续开发，2026-12-16 起暂停维护。 [GPT-Niang 原仓库](https://github.com/T7moris/GPT-Niang)
 
 Gryphus-Triune 的 Claude 适配包括：
 
@@ -291,7 +300,7 @@ Gryphus-Triune 的 Claude 适配包括：
 
 ## 许可与致谢
 
-本项目基于原作者 Gryphus-Triune 的 [Claude-Niang](https://github.com/The-Scales-of-Themis/Claude-Niang)（MIT），社区版在此基础上继续维护。Claude-Niang 改写自 [GPT 娘 1.3.5](https://github.com/T7moris/GPT-Niang)（MIT），借鉴了[小鲸鱼余额挂件](https://github.com/MeteorNOX/DeepSeek-Balance-Whale-Widget)的提醒与记账思路；账户总览的版面参考了 [Codex-DragonGirl](https://github.com/InhamiRei/Codex-DragonGirl) 的账户总览，按 Claude 的数据重新实现，没有使用它的代码。内置语录中有 7 句来自小鲸鱼余额挂件，来源与许可见 [语录许可说明](claude-niang/assets/quotes-LICENSE.txt)。
+本项目基于原作者 Gryphus-Triune 的 [Claude-Niang](https://github.com/The-Scales-of-Themis/Claude-Niang)（MIT），社区版在此基础上继续维护，项目现暂停维护。Claude-Niang 改写自 [GPT 娘 1.3.5](https://github.com/T7moris/GPT-Niang)（MIT），借鉴了[小鲸鱼余额挂件](https://github.com/MeteorNOX/DeepSeek-Balance-Whale-Widget)的提醒与记账思路；账户总览的版面参考了 [Codex-DragonGirl](https://github.com/InhamiRei/Codex-DragonGirl) 的账户总览，按 Claude 的数据重新实现，没有使用它的代码。内置语录中有 7 句来自小鲸鱼余额挂件，来源与许可见 [语录许可说明](claude-niang/assets/quotes-LICENSE.txt)。
 
 代码、配套文档、项目自写语录及点击音效采用 [MIT 许可](LICENSE)。许可文件保留 T7moris 和 GPT-Niang contributors 的原版权声明，Claude 适配及新增代码署名为 Gryphus-Triune，社区版的改动署名为 Claude-Niang contributors。
 

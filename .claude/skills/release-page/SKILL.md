@@ -25,7 +25,7 @@ description: Claude 娘社区版 GitHub Release 发布页的正式格式和发�
 
 一句话概括这一版最重要的变化（用户视角，不超过 60 字）。
 
-**下载**：在 [vX.Y.Z 发布页](https://github.com/<用户名>/Claude-Niang-Community/releases/tag/vX.Y.Z) 的 Assets 中选择 `claude-niang-vX.Y.Z-windows.zip`（Windows 完整包，含挂件和可选的 Claude 桌面扩展）。`.sha256` 用于核对下载是否完整；`claude-niang-usage.mcpb` 只用于单独更新桌面扩展。
+**下载**：在 [vX.Y.Z 发布页](https://github.com/The-Scales-of-Themis/Claude-Niang/releases/tag/vX.Y.Z) 的 Assets 中选择 `claude-niang-vX.Y.Z-windows.zip`（Windows 完整包，含挂件和可选的 Claude 桌面扩展）。`.sha256` 用于核对下载是否完整；`claude-niang-usage.mcpb` 只用于单独更新桌面扩展。
 
 ### 新功能
 - ……
@@ -102,15 +102,15 @@ description: Claude 娘社区版 GitHub Release 发布页的正式格式和发�
 6. **请用户确认**：把版本号和发布页正文全文给用户看，**得到明确同意后**才触发发布：
 
    ```powershell
-   gh workflow run release.yml --repo <用户名>/Claude-Niang-Community --ref main -f release_tag=vX.Y.Z
+   gh workflow run release.yml --repo The-Scales-of-Themis/Claude-Niang --ref main -f release_tag=vX.Y.Z
    ```
 
-7. **等待完成**：`gh run list --repo <用户名>/Claude-Niang-Community --workflow release.yml --limit 1` 找到这次运行，用 `gh run watch <运行编号> --repo <用户名>/Claude-Niang-Community` 等它结束。失败时看日志（`gh run view <运行编号> --log-failed`），按 CONTRIBUTING 的「发布正式版本」处理，通常是在原运行上 Re-run。
+7. **等待完成**：`gh run list --repo The-Scales-of-Themis/Claude-Niang --workflow release.yml --limit 1` 找到这次运行，用 `gh run watch <运行编号> --repo The-Scales-of-Themis/Claude-Niang` 等它结束。失败时看日志（`gh run view <运行编号> --log-failed`），按 CONTRIBUTING 的「发布正式版本」处理，通常是在原运行上 Re-run。
 8. **核对发布页**：
 
    ```powershell
-   gh release view vX.Y.Z --repo <用户名>/Claude-Niang-Community --json name,tagName,isDraft,isPrerelease,assets,body,url
-   gh release view --repo <用户名>/Claude-Niang-Community --json tagName
+   gh release view vX.Y.Z --repo The-Scales-of-Themis/Claude-Niang --json name,tagName,isDraft,isPrerelease,assets,body,url
+   gh release view --repo The-Scales-of-Themis/Claude-Niang --json tagName
    ```
 
    第二条不带标签，返回的是当前的 Latest（`gh` 没有 `isLatest` 字段，不要加）。逐项核对：

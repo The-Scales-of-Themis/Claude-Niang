@@ -1,5 +1,5 @@
 ﻿// Claude 娘 · update check (C# 5, compiled at runtime by the widget and by the
-// usage window). It reads the public release list of the community repository
+// usage window). It reads the public release list of this repository
 // from GitHub and nothing else: no account data, cookies or local files are
 // sent. Requests use the system proxy, like a browser on this computer.
 //   Version tags: vX.Y.Z (formal) and vX.Y.Z-beta.N (test builds, pre-releases).
@@ -34,7 +34,7 @@ public sealed class ClaudeNiangUpdateSettings {
 }
 
 public static class ClaudeNiangUpdate {
-  public const string Repository = "Cottins-Vanilla/Claude-Niang-Community";
+  public const string Repository = "The-Scales-of-Themis/Claude-Niang";
   public const string ReleasesPage = "https://github.com/" + Repository + "/releases";
   const string Api = "https://api.github.com/repos/" + Repository + "/releases?per_page=30";
   const int MaxBytes = 2 * 1024 * 1024;

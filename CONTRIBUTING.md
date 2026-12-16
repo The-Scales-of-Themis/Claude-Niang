@@ -1,8 +1,11 @@
 # 参与开发
 
+> [!WARNING]
+> 项目目前暂停维护，等待新的维护者接手；详见 [MAINTENANCE.md](MAINTENANCE.md)。以下内容保留供接手者参考。
+
 使用 Node.js 20 或更新（建议官网 LTS 版）和 Windows PowerShell 5.1。运行测试不需要登录 Claude，也不会访问真实 Claude 账号。
 
-本仓库是 [The-Scales-of-Themis/Claude-Niang](https://github.com/The-Scales-of-Themis/Claude-Niang)（原 Gryphus-Triune/Claude-Niang）的社区维护版。维护规范放在 `.claude/skills/`：[版本号](.claude/skills/release-version/SKILL.md)、[发布页格式与发布步骤](.claude/skills/release-page/SKILL.md)、[提交与推送检查](.claude/skills/commit-hygiene/SKILL.md)。用 Claude Code 维护时会自动按这些规范做，人工维护时同样适用。
+本仓库是 Claude 娘的原仓库，2.x 社区维护版代码现已迁回这里；当前暂停维护，交接说明见 [MAINTENANCE.md](MAINTENANCE.md)。维护规范放在 `.claude/skills/`：[版本号](.claude/skills/release-version/SKILL.md)、[发布页格式与发布步骤](.claude/skills/release-page/SKILL.md)、[提交与推送检查](.claude/skills/commit-hygiene/SKILL.md)。用 Claude Code 维护时会自动按这些规范做，人工维护时同样适用。
 
 ## 克隆后先做
 
@@ -26,7 +29,7 @@ npm run test:windows
 
 额度只能由明确的用户操作读取。涉及启动、恢复窗口、切换组织、登录状态改变、并发请求或失败路径的修改，应验证不会引入后台查询。不要把接口没有返回的窗口或已过重置时间的旧值当成当前剩余额度。
 
-GitHub Actions 配置在 `.github/workflows/ci.yml`，在 Windows 上检查 Node.js 20、22、24、运行提交检查并试打包。通过情况以对应提交的 [Actions 运行结果](https://github.com/Cottins-Vanilla/Claude-Niang-Community/actions)为准。
+GitHub Actions 配置在 `.github/workflows/ci.yml`，在 Windows 上检查 Node.js 20、22、24、运行提交检查并试打包。通过情况以对应提交的 [Actions 运行结果](https://github.com/The-Scales-of-Themis/Claude-Niang/actions)为准。
 
 ## 生成干净发布包
 
@@ -52,7 +55,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\build-release.ps1
 一个程序版本只对应一个 `vX.Y.Z` 标签和一个 Release，不再使用 `repack` 或同版本的第二个发布记录。测试版用 `vX.Y.Z-beta.N`，同一个工作流发布为预发布，不成为 Latest，也不检查 README。已经公开的标签和附件不能覆盖；后续修复应增加程序版本。版本号怎么定见 [版本号规范](.claude/skills/release-version/SKILL.md)，CHANGELOG 版本章节（即发布页正文）的格式见 [发布页规范](.claude/skills/release-page/SKILL.md)。
 
 1. 同步更新 `claude-niang/package.json`、`claude-niang/extension/manifest.json`、README 的 `**当前程序版本：X.Y.Z**`、版本徽章、版本说明与附件下载链接，以及 CHANGELOG 中唯一的 `## X.Y.Z` 章节，提交并合并到 `main`。测试版只改前两个文件和 CHANGELOG 的 `## X.Y.Z-beta.N` 章节，README 不改；测试版之后的正式版，CHANGELOG 要汇总上一个正式版以来的全部改动，见 [版本号规范](.claude/skills/release-version/SKILL.md) 的「从测试版到正式版」。下载链接须写明相同的 `vX.Y.Z` 标签和 ZIP 文件名，不使用 `latest/download` 搭配固定版本文件名。
-2. 在 [Release 工作流](https://github.com/Cottins-Vanilla/Claude-Niang-Community/actions/workflows/release.yml)选择 **Run workflow**，分支选 `main`，输入精确标签，例如 `v2.0.1`。也可以用 GitHub CLI：`gh workflow run release.yml --ref main -f release_tag=v2.0.1`。不需要提前创建标签，也不需要另行上传附件；推送标签不会自动发布。
+2. 在 [Release 工作流](https://github.com/The-Scales-of-Themis/Claude-Niang/actions/workflows/release.yml)选择 **Run workflow**，分支选 `main`，输入精确标签，例如 `v2.0.1`。也可以用 GitHub CLI：`gh workflow run release.yml --ref main -f release_tag=v2.0.1`。不需要提前创建标签，也不需要另行上传附件；推送标签不会自动发布。
 3. 工作流先校验上述版本与发布说明，再完成 Node 测试、Windows 集成检查和干净打包，随后才创建标签和草稿 Release。最终附件严格为 Windows ZIP、该 ZIP 的 `.sha256` 和从同一 ZIP 提取的 `.mcpb`；本地校验和远端附件的名称、数量、大小及 SHA256 全部通过后才公开。
 
 工作流固定使用触发时 `main` 的提交，测试、构建和发布始终对应同一个 SHA；`main` 后续的正常提交不会改变本次发布源码。创建发布前及上传完成后都会核对标签仍指向该提交。已有标签指向其他提交、已有正式 Release，或出现不属于本流程的草稿时，工作流会停止，不会移动标签或覆盖发布记录。

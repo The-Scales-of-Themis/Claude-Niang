@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 
-const rootFiles=['README.md','LICENSE','CHARACTER-NOTICE.txt','CHANGELOG.md','CONTRIBUTING.md','.gitignore','.gitattributes','build-release.ps1',
+const rootFiles=['README.md','LICENSE','CHARACTER-NOTICE.txt','CHANGELOG.md','CONTRIBUTING.md','MAINTENANCE.md','.gitignore','.gitattributes','build-release.ps1',
   '安装Claude娘.cmd','打开Claude娘.cmd','登录Claude账号.cmd','检测套餐.cmd','停用Claude娘.cmd','tools/release.mjs','tools/commit-hygiene.mjs','tools/quote-layouts.ps1',
   'docs/screenshot.png','docs/images/quota-preview.png','docs/customization.md','claude-niang/assets/quotes-LICENSE.txt','.github/workflows/ci.yml'];
 function safeRelative(value){

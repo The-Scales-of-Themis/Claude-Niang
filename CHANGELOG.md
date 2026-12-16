@@ -2,7 +2,7 @@
 
 每个程序版本使用一个正式标签 `vX.Y.Z`，版本号规则见 README 的「版本号」。以下按程序版本汇总功能与修复；同一版本的页面和发布说明整理归入原版本。
 
-2.0.0 起是社区维护版（[Cottins-Vanilla/Claude-Niang-Community](https://github.com/Cottins-Vanilla/Claude-Niang-Community)）。1.3.3 及更早的版本由原作者发布，下载链接指向原仓库 [Gryphus-Triune/Claude-Niang](https://github.com/Gryphus-Triune/Claude-Niang)。
+2.0.0 起是社区维护版；2026-12-16 起，社区维护版的代码、标签和发布记录迁回 [The-Scales-of-Themis/Claude-Niang](https://github.com/The-Scales-of-Themis/Claude-Niang)，并因维护者账号受限及外部条件等特殊原因暂停维护，等待新的维护者接手。详见 [MAINTENANCE.md](MAINTENANCE.md)。1.3.3 及更早的版本由原作者发布，下载链接指向原仓库 [Gryphus-Triune/Claude-Niang](https://github.com/Gryphus-Triune/Claude-Niang)。
 
 ## 未发布
 
@@ -16,7 +16,7 @@
 
 用量账本「Token 活动」的「累计」改为「折线图」，每天用了多少 Tokens、哪天多哪天少，一眼就能看出来。
 
-**下载**：在 [v2.1.3 发布页](https://github.com/Cottins-Vanilla/Claude-Niang-Community/releases/tag/v2.1.3) 的 Assets 中选择 `claude-niang-v2.1.3-windows.zip`（Windows 完整包，含挂件和可选的 Claude 桌面扩展）。`.sha256` 用于核对下载是否完整；`claude-niang-usage.mcpb` 只用于单独更新桌面扩展。
+**下载**：在 [v2.1.3 发布页](https://github.com/The-Scales-of-Themis/Claude-Niang/releases/tag/v2.1.3) 的 Assets 中选择 `claude-niang-v2.1.3-windows.zip`（Windows 完整包，含挂件和可选的 Claude 桌面扩展）。`.sha256` 用于核对下载是否完整；`claude-niang-usage.mcpb` 只用于单独更新桌面扩展。
 
 ### 改进
 - 用量账本「Token 活动」的「累计」改为「折线图」：把每天的 Tokens（输入+输出）画成一条折线。平时线上只标出最后一天，鼠标停在哪天，才显示那天的圆点和明细。
@@ -31,7 +31,7 @@
 
 修复连续快速点角色时「按下」的音效丢失、只剩「松开」声音的问题。
 
-**下载**：在 [v2.1.2 发布页](https://github.com/Cottins-Vanilla/Claude-Niang-Community/releases/tag/v2.1.2) 的 Assets 中选择 `claude-niang-v2.1.2-windows.zip`（Windows 完整包，含挂件和可选的 Claude 桌面扩展）。`.sha256` 用于核对下载是否完整；`claude-niang-usage.mcpb` 只用于单独更新桌面扩展。
+**下载**：在 [v2.1.2 发布页](https://github.com/The-Scales-of-Themis/Claude-Niang/releases/tag/v2.1.2) 的 Assets 中选择 `claude-niang-v2.1.2-windows.zip`（Windows 完整包，含挂件和可选的 Claude 桌面扩展）。`.sha256` 用于核对下载是否完整；`claude-niang-usage.mcpb` 只用于单独更新桌面扩展。
 
 ### 修复
 - 连续快速点角色时，有时只听到「松开」的声音，「按下」的声音丢了。以前两个音效共用一个播放通道，在部分电脑上停掉正在播的声音要卡 0.1~0.6 秒，排队中的「按下」会被随后的「松开」顶掉；现在按下和松开各用一个独立的播放通道，「松开」按「按下」实际开始播放的时间接上。
@@ -50,7 +50,7 @@
 
 「关于 Claude娘」里更新范围的两个选项改名为「稳定版」和「最新版」，更容易看懂。
 
-**下载**：在 [v2.1.1 发布页](https://github.com/Cottins-Vanilla/Claude-Niang-Community/releases/tag/v2.1.1) 的 Assets 中选择 `claude-niang-v2.1.1-windows.zip`（Windows 完整包，含挂件和可选的 Claude 桌面扩展）。`.sha256` 用于核对下载是否完整；`claude-niang-usage.mcpb` 只用于单独更新桌面扩展。
+**下载**：在 [v2.1.1 发布页](https://github.com/The-Scales-of-Themis/Claude-Niang/releases/tag/v2.1.1) 的 Assets 中选择 `claude-niang-v2.1.1-windows.zip`（Windows 完整包，含挂件和可选的 Claude 桌面扩展）。`.sha256` 用于核对下载是否完整；`claude-niang-usage.mcpb` 只用于单独更新桌面扩展。
 
 ### 改进
 - 右键 → 关于 Claude娘 → 更新范围：「正式版（默认）」改为「稳定版」（默认，只提醒正式版），「测试版」改为「最新版」（测试版也提醒）。原来的选择保持不变；检查结果卡片也用新的叫法。
@@ -68,7 +68,7 @@
 
 新增检查更新和重置后自动读取，账户总览按对话统计用量，用量账本筛选和右键菜单更顺手。
 
-**下载**：在 [v2.1.0 发布页](https://github.com/Cottins-Vanilla/Claude-Niang-Community/releases/tag/v2.1.0) 的 Assets 中选择 `claude-niang-v2.1.0-windows.zip`（Windows 完整包，含挂件和可选的 Claude 桌面扩展）。`.sha256` 用于核对下载是否完整；`claude-niang-usage.mcpb` 只用于单独更新桌面扩展。
+**下载**：在 [v2.1.0 发布页](https://github.com/The-Scales-of-Themis/Claude-Niang/releases/tag/v2.1.0) 的 Assets 中选择 `claude-niang-v2.1.0-windows.zip`（Windows 完整包，含挂件和可选的 Claude 桌面扩展）。`.sha256` 用于核对下载是否完整；`claude-niang-usage.mcpb` 只用于单独更新桌面扩展。
 
 ### 新功能
 - 右键菜单新增「关于 Claude娘」（在「显示与位置」下面）：查看版本、立即检查更新、开关自动更新、选择更新范围（正式版 / 测试版）。检查结果显示在 Claude 窗口右下角的卡片里；发现新版本时可以点「是，去更新」打开发布页。
@@ -109,7 +109,7 @@
 
 测试版：「自动语录」默认开启，右键菜单重新排序，用量账本筛选更顺手。
 
-**下载**：在 [v2.1.0-beta.7 发布页](https://github.com/Cottins-Vanilla/Claude-Niang-Community/releases/tag/v2.1.0-beta.7) 的 Assets 中选择 `claude-niang-v2.1.0-beta.7-windows.zip`（Windows 完整包，含挂件和可选的 Claude 桌面扩展）。`.sha256` 用于核对下载是否完整；`claude-niang-usage.mcpb` 只用于单独更新桌面扩展。
+**下载**：在 [v2.1.0-beta.7 发布页](https://github.com/The-Scales-of-Themis/Claude-Niang/releases/tag/v2.1.0-beta.7) 的 Assets 中选择 `claude-niang-v2.1.0-beta.7-windows.zip`（Windows 完整包，含挂件和可选的 Claude 桌面扩展）。`.sha256` 用于核对下载是否完整；`claude-niang-usage.mcpb` 只用于单独更新桌面扩展。
 
 ### 改进
 - 「自动语录」改为默认开启（每 5 分钟，空闲时弹出），已安装的挂件更新后也会开启一次；之后关掉会一直保持关闭。
@@ -139,7 +139,7 @@
 
 测试版：账户总览按对话统计用量，并标出已归档、已删除的对话；筛选更简洁，悬停说明增加「合计」。
 
-**下载**：在 [v2.1.0-beta.6 发布页](https://github.com/Cottins-Vanilla/Claude-Niang-Community/releases/tag/v2.1.0-beta.6) 的 Assets 中选择 `claude-niang-v2.1.0-beta.6-windows.zip`（Windows 完整包，含挂件和可选的 Claude 桌面扩展）。`.sha256` 用于核对下载是否完整；`claude-niang-usage.mcpb` 只用于单独更新桌面扩展。
+**下载**：在 [v2.1.0-beta.6 发布页](https://github.com/The-Scales-of-Themis/Claude-Niang/releases/tag/v2.1.0-beta.6) 的 Assets 中选择 `claude-niang-v2.1.0-beta.6-windows.zip`（Windows 完整包，含挂件和可选的 Claude 桌面扩展）。`.sha256` 用于核对下载是否完整；`claude-niang-usage.mcpb` 只用于单独更新桌面扩展。
 
 ### 新功能
 - 账户总览的「项目分布」改为「对话分布」：按对话标题汇总 Tokens，桌面端一个对话跨多个 Claude Code 会话时合在一起。已归档、已从桌面端删除、或本机记录已消失的对话会标出来，会话明细里也一样。
@@ -175,7 +175,7 @@
 
 测试版：修正一句内置语录的用词。
 
-**下载**：在 [v2.1.0-beta.5 发布页](https://github.com/Cottins-Vanilla/Claude-Niang-Community/releases/tag/v2.1.0-beta.5) 的 Assets 中选择 `claude-niang-v2.1.0-beta.5-windows.zip`（Windows 完整包，含挂件和可选的 Claude 桌面扩展）。`.sha256` 用于核对下载是否完整；`claude-niang-usage.mcpb` 只用于单独更新桌面扩展。
+**下载**：在 [v2.1.0-beta.5 发布页](https://github.com/The-Scales-of-Themis/Claude-Niang/releases/tag/v2.1.0-beta.5) 的 Assets 中选择 `claude-niang-v2.1.0-beta.5-windows.zip`（Windows 完整包，含挂件和可选的 Claude 桌面扩展）。`.sha256` 用于核对下载是否完整；`claude-niang-usage.mcpb` 只用于单独更新桌面扩展。
 
 ### 改进
 - 内置语录「有用、诚实、无害。」改为「有益、诚实、无害。」，账户总览里点 logo 出现的同一句也一并修改。气泡排版不变。自己编辑过语录的，已保存的语录不会被覆盖。
@@ -193,7 +193,7 @@
 
 测试版：额度刚重置、还没开始使用时，不再显示「未提供重置时间」，改为「首次使用后开始计时」。
 
-**下载**：在 [v2.1.0-beta.4 发布页](https://github.com/Cottins-Vanilla/Claude-Niang-Community/releases/tag/v2.1.0-beta.4) 的 Assets 中选择 `claude-niang-v2.1.0-beta.4-windows.zip`（Windows 完整包，含挂件和可选的 Claude 桌面扩展）。`.sha256` 用于核对下载是否完整；`claude-niang-usage.mcpb` 只用于单独更新桌面扩展。
+**下载**：在 [v2.1.0-beta.4 发布页](https://github.com/The-Scales-of-Themis/Claude-Niang/releases/tag/v2.1.0-beta.4) 的 Assets 中选择 `claude-niang-v2.1.0-beta.4-windows.zip`（Windows 完整包，含挂件和可选的 Claude 桌面扩展）。`.sha256` 用于核对下载是否完整；`claude-niang-usage.mcpb` 只用于单独更新桌面扩展。
 
 ### 改进
 - 额度重置后，要等第一次使用 Claude 才开始新的计时，在这之前 Claude 不返回重置时间。挂件以前显示「未提供重置时间」，容易误以为读取出错。现在挂件显示「首次使用后开始计时」（鼠标悬停有说明），气泡的悬停明细、账户总览和桌面扩展显示「尚未开始计时」。已经有用量却没有重置时间时，仍显示「未提供重置时间」。
@@ -211,7 +211,7 @@
 
 测试版：额度到重置时间后自动读取一次，账户总览打开更快。
 
-**下载**：在 [v2.1.0-beta.3 发布页](https://github.com/Cottins-Vanilla/Claude-Niang-Community/releases/tag/v2.1.0-beta.3) 的 Assets 中选择 `claude-niang-v2.1.0-beta.3-windows.zip`（Windows 完整包，含挂件和可选的 Claude 桌面扩展）。`.sha256` 用于核对下载是否完整；`claude-niang-usage.mcpb` 只用于单独更新桌面扩展。
+**下载**：在 [v2.1.0-beta.3 发布页](https://github.com/The-Scales-of-Themis/Claude-Niang/releases/tag/v2.1.0-beta.3) 的 Assets 中选择 `claude-niang-v2.1.0-beta.3-windows.zip`（Windows 完整包，含挂件和可选的 Claude 桌面扩展）。`.sha256` 用于核对下载是否完整；`claude-niang-usage.mcpb` 只用于单独更新桌面扩展。
 
 ### 新功能
 - 新增「重置后自动读取」（右键 → 额度提醒，默认开启）：5 小时或每周额度到重置时间约 1 分钟后，挂件自动读取一次，不用再手动刷新。平时仍然只在手动操作时读取。
@@ -234,7 +234,7 @@
 
 测试版：鼠标停在 Claude娘身上时不再弹出操作说明。
 
-**下载**：在 [v2.1.0-beta.2 发布页](https://github.com/Cottins-Vanilla/Claude-Niang-Community/releases/tag/v2.1.0-beta.2) 的 Assets 中选择 `claude-niang-v2.1.0-beta.2-windows.zip`（Windows 完整包，含挂件和可选的 Claude 桌面扩展）。`.sha256` 用于核对下载是否完整；`claude-niang-usage.mcpb` 只用于单独更新桌面扩展。
+**下载**：在 [v2.1.0-beta.2 发布页](https://github.com/The-Scales-of-Themis/Claude-Niang/releases/tag/v2.1.0-beta.2) 的 Assets 中选择 `claude-niang-v2.1.0-beta.2-windows.zip`（Windows 完整包，含挂件和可选的 Claude 桌面扩展）。`.sha256` 用于核对下载是否完整；`claude-niang-usage.mcpb` 只用于单独更新桌面扩展。
 
 ### 改进
 - 鼠标停在 Claude娘身上时不再弹出「点角色看额度……右键设置」的操作说明；气泡上的语录原文和额度明细提示保留。
@@ -252,7 +252,7 @@
 
 测试版：新增「关于 Claude娘」菜单和自动检查更新，语录编辑窗口换新样式，内置语录更新为 54 句。
 
-**下载**：在 [v2.1.0-beta.1 发布页](https://github.com/Cottins-Vanilla/Claude-Niang-Community/releases/tag/v2.1.0-beta.1) 的 Assets 中选择 `claude-niang-v2.1.0-beta.1-windows.zip`（Windows 完整包，含挂件和可选的 Claude 桌面扩展）。`.sha256` 用于核对下载是否完整；`claude-niang-usage.mcpb` 只用于单独更新桌面扩展。
+**下载**：在 [v2.1.0-beta.1 发布页](https://github.com/The-Scales-of-Themis/Claude-Niang/releases/tag/v2.1.0-beta.1) 的 Assets 中选择 `claude-niang-v2.1.0-beta.1-windows.zip`（Windows 完整包，含挂件和可选的 Claude 桌面扩展）。`.sha256` 用于核对下载是否完整；`claude-niang-usage.mcpb` 只用于单独更新桌面扩展。
 
 ### 新功能
 - 右键菜单新增「关于 Claude娘」（在「显示与位置」下面）：查看版本、立即检查更新、开关自动更新、选择更新范围（正式版 / 测试版）。检查结果显示在 Claude 窗口右下角的卡片里（不会挡住 Claude娘），约 2.5 秒后淡出；发现新版本时停留约 4.5 秒，可以点「是，去更新」打开发布页。
@@ -281,7 +281,7 @@
 
 社区维护版的第一个版本：新增「用量管理」窗口（账户总览和用量账本），并修复开机启动快捷方式被杀毒软件误报的问题。
 
-**下载**：在 [v2.0.0 发布页](https://github.com/Cottins-Vanilla/Claude-Niang-Community/releases/tag/v2.0.0) 的 Assets 中选择 `claude-niang-v2.0.0-windows.zip`（Windows 完整包，含挂件和可选的 Claude 桌面扩展）。`.sha256` 用于核对下载是否完整；`claude-niang-usage.mcpb` 只用于单独更新桌面扩展。
+**下载**：在 [v2.0.0 发布页](https://github.com/The-Scales-of-Themis/Claude-Niang/releases/tag/v2.0.0) 的 Assets 中选择 `claude-niang-v2.0.0-windows.zip`（Windows 完整包，含挂件和可选的 Claude 桌面扩展）。`.sha256` 用于核对下载是否完整；`claude-niang-usage.mcpb` 只用于单独更新桌面扩展。
 
 ### 新功能
 - 新增「用量管理」窗口：右键角色 → 账户总览。窗口有「账户总览」和「用量账本」两个页面，用左侧栏切换。
