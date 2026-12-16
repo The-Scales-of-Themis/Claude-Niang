@@ -28,6 +28,8 @@ $null=New-Item -ItemType Directory -Path $script:dataDir -Force
 . ([ScriptBlock]::Create([IO.File]::ReadAllText((Join-Path $script:appDir 'runtime\widget-placement.ps1'),[Text.Encoding]::UTF8)))
 . ([ScriptBlock]::Create([IO.File]::ReadAllText((Join-Path $script:appDir 'runtime\widget-bubble.ps1'),[Text.Encoding]::UTF8)))
 . ([ScriptBlock]::Create([IO.File]::ReadAllText((Join-Path $script:appDir 'runtime\widget-quota.ps1'),[Text.Encoding]::UTF8)))
+. ([ScriptBlock]::Create([IO.File]::ReadAllText((Join-Path $script:appDir 'runtime\dashboard.ps1'),[Text.Encoding]::UTF8)))
+. ([ScriptBlock]::Create([IO.File]::ReadAllText((Join-Path $script:appDir 'runtime\widget-update.ps1'),[Text.Encoding]::UTF8)))
 Initialize-WidgetQuoteLayouts $script:appDir $script:dataDir
 Add-Type -AssemblyName PresentationFramework,PresentationCore,WindowsBase,System.Windows.Forms,System.Drawing
 Add-WidgetType -TypeName ClaudeWidgetNative -TypeDefinition @'
@@ -333,7 +335,7 @@ $pressUp={param($sender,$event)
   elseif($script:followHost -and $script:side-eq 'right' -and $script:offsetRight-ge 0 -and $script:offsetRight-le 18){$script:anchor='right';$script:offsetRight=0;$script:side='right';Set-Facing}
   Save-Settings;$script:hostEventTimer.Start();$event.Handled=$true
 }
-$script:ui.Girl.Add_MouseLeftButtonDown($pressDown);$script:ui.Girl.Add_MouseMove($pressMove);$script:ui.Girl.Add_MouseLeftButtonUp($pressUp)
+$script:ui.Girl.Add_MouseEnter({Invoke-WidgetAudioWarm});$script:ui.Girl.Add_MouseLeftButtonDown($pressDown);$script:ui.Girl.Add_MouseMove($pressMove);$script:ui.Girl.Add_MouseLeftButtonUp($pressUp)
 $script:ui.Girl.Add_LostMouseCapture({
   if($script:drag -and $script:drag.music){
     Reset-WidgetAutoQuoteSchedule;$script:drag=$null
@@ -556,6 +558,7 @@ function Tick-Widget {
     Update-Quota;$script:lastPresence=$now
     Read-DisplayRequest
     Tick-WidgetClaudeNotices ([bool]$visible)
+    Tick-WidgetUpdateCheck ([bool]$visible)
     Tick-WidgetAutoQuote $now ([bool]$visible)
   }
   }finally{$script:updating=$false}

@@ -5,13 +5,14 @@ body:
   - type: markdown
     attributes:
       value: |
-        请先查看 [常见问题](https://github.com/Gryphus-Triune/Claude-Niang#常见问题)，并留意气泡中的数据时间和错误提示。
+        请先查看 [常见问题](https://github.com/The-Scales-of-Themis/Claude-Niang#常见问题)，并留意气泡中的数据时间和错误提示。
+        项目目前暂停维护，Issue 可能无法及时处理；[维护状态与交接说明](https://github.com/The-Scales-of-Themis/Claude-Niang/blob/main/MAINTENANCE.md)。
         无需提供账号邮箱、组织编号或实际余额。粘贴日志或上传截图前，请删去 Windows 用户名、个人完整路径、邮箱、Cookie、令牌和其他凭据；不要上传浏览器配置、登录数据或完整 state 目录。
   - type: input
     id: widget_version
     attributes:
       label: 挂件版本
-      placeholder: 例如 1.3.3
+      placeholder: 例如 2.0.0
     validations:
       required: true
   - type: dropdown

@@ -144,6 +144,47 @@ try{
       Assert ($lines[1]-like '*：剩余 80%*' -and $lines[1]-notlike '*上次剩余*') 'Live quota was marked historical'
     }finally{$script:status=$previous}
   }
+  Case 'A window without a reset time says whether it has started' {
+    $previous=$script:status;$nowSeconds=[DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
+    try{
+      $script:status=[pscustomobject]@{windows=@([pscustomobject]@{kind='session';label='5 小时';used=0;remaining=100;resetsAt=$null},[pscustomobject]@{kind='weekly';label='每周';used=12;remaining=88;resetsAt=$null})}
+      $lines=@(Get-WidgetClaudeDetailLines $nowSeconds)
+      Assert ($lines[0]-like '*剩余 100%*尚未开始计时*') 'An unstarted window still says the reset time is missing'
+      Assert ($lines[1]-like '*未提供重置时间*' -and $lines[1]-notlike '*尚未开始计时*') 'A used window without a reset time was called unstarted'
+    }finally{$script:status=$previous}
+  }
+  Case 'Tapping the character does not advance the bubble by default, once for beta settings too' {
+    $default=[regex]::Match([IO.File]::ReadAllText((Join-Path $appDir 'widget.ps1'),[Text.Encoding]::UTF8),'\$script:bubbleTapAdvance=\$(true|false)').Groups[1].Value
+    Assert ($default-eq 'false') 'The tap-to-advance default is not off'
+    $file=Join-Path $appDir 'runtime\widget-settings.ps1'
+    foreach($name in @('Get-WidgetSettingFlag','Get-WidgetSettingNumber','Import-WidgetSettings','Save-Settings')){. (Import-Function $file $name)}
+    $kept=@{tap=$script:bubbleTapAdvance;bubble=$script:bubbleScale;file=$script:settingsFile}
+    try{
+      $script:bubbleTapAdvance=$false;Import-WidgetSettings ([pscustomobject]@{layoutVersion=2;bubbleTapAdvance=$true;tapAdvanceVersion=2})
+      Assert (!$script:bubbleTapAdvance) 'An on value saved while the beta default was on was kept'
+      $script:bubbleTapAdvance=$false;Import-WidgetSettings ([pscustomobject]@{layoutVersion=2;bubbleTapAdvance=$true})
+      Assert $script:bubbleTapAdvance 'An on choice saved by 2.0.0 or earlier (default off) was overridden'
+      $script:bubbleTapAdvance=$false;Import-WidgetSettings ([pscustomobject]@{layoutVersion=2;bubbleTapAdvance=$true;tapAdvanceVersion=3})
+      Assert $script:bubbleTapAdvance 'An on choice saved after the change was overridden'
+      $script:settingsFile=Join-Path $scratch 'tap-settings.json';Save-Settings
+      $saved=Read-WidgetJsonFile $script:settingsFile
+      Assert ($saved.tapAdvanceVersion-eq 3 -and $saved.bubbleTapAdvance-eq $true) 'Saved settings do not mark the choice as made under the new default'
+    }finally{$script:bubbleTapAdvance=$kept.tap;$script:bubbleScale=$kept.bubble;$script:settingsFile=$kept.file}
+  }
+  Case 'Automatic quotes are on by default, once for old settings too' {
+    . (Import-Function (Join-Path $appDir 'runtime\quotes.ps1') 'Initialize-WidgetAutoQuoteSettings')
+    $kept=@{on=$script:autoQuoteEnabled;seconds=$script:autoQuoteIntervalSeconds}
+    try{
+      Initialize-WidgetAutoQuoteSettings $null
+      Assert ($script:autoQuoteEnabled -and $script:autoQuoteIntervalSeconds-eq 300) 'A first start does not turn automatic quotes on every 5 minutes'
+      Initialize-WidgetAutoQuoteSettings ([pscustomobject]@{autoQuoteEnabled=$false;autoQuoteIntervalSeconds=900})
+      Assert ($script:autoQuoteEnabled -and $script:autoQuoteIntervalSeconds-eq 900) 'An off value saved under the old default was kept, or the interval was lost'
+      Initialize-WidgetAutoQuoteSettings ([pscustomobject]@{autoQuoteEnabled=$false;autoQuoteVersion=2})
+      Assert (!$script:autoQuoteEnabled) 'An off choice saved after the change was overridden'
+      $save=[IO.File]::ReadAllText((Join-Path $appDir 'runtime\widget-settings.ps1'),[Text.Encoding]::UTF8)
+      Assert ($save-match 'autoQuoteEnabled=\$script:autoQuoteEnabled;autoQuoteVersion=2') 'Saved settings do not mark the choice as made under the new default'
+    }finally{$script:autoQuoteEnabled=$kept.on;$script:autoQuoteIntervalSeconds=$kept.seconds}
+  }
   Case 'Credit tooltip uses its own timestamp and preserves independent errors' {
     $previous=$script:status;$creditAt=1700000000000L
     try{
@@ -433,6 +474,26 @@ public static class CnLaunchWindows{
     $link=(New-Object -ComObject WScript.Shell).CreateShortcut($lnk)
     Assert ((Get-WidgetSupervisorCommandKind $link.TargetPath $link.Arguments $app)-eq 'headless') ('Shortcut form: '+$link.TargetPath+' '+$link.Arguments)
   }
+  Case 'The Startup shortcut exists only while the scheduled task is missing, and a foreign one is never touched' {
+    . (Join-Path $appDir 'runtime\supervisor-task.ps1')
+    $lnk=Join-Path $scratch 'sync-test.lnk';$app=Join-Path $scratch 'Sync App';$other=Join-Path $scratch 'Other App'
+    Assert ((Sync-WidgetStartupShortcut $lnk $app $false)-eq 'created') 'No fallback without a task'
+    $link=(New-Object -ComObject WScript.Shell).CreateShortcut($lnk)
+    Assert ((Get-WidgetSupervisorCommandKind $link.TargetPath $link.Arguments $app)-eq 'headless') 'Fallback shortcut has the wrong form'
+    Assert ((Sync-WidgetStartupShortcut $lnk $app $true)-eq 'removed') 'Shortcut kept although the task works'
+    Assert (!(Test-Path -LiteralPath $lnk)) 'Shortcut file still there'
+    Assert ((Sync-WidgetStartupShortcut $lnk $app $true)-eq 'none') 'Nothing to remove should be a no-op'
+    Set-WidgetStartupShortcut $lnk $other
+    Assert ((Sync-WidgetStartupShortcut $lnk $app $true)-eq 'kept-foreign') 'Another installation''s shortcut was removed'
+    Assert ((Sync-WidgetStartupShortcut $lnk $app $false)-eq 'kept-foreign') 'Another installation''s shortcut was replaced'
+    $link=(New-Object -ComObject WScript.Shell).CreateShortcut($lnk)
+    Assert ((Get-WidgetSupervisorCommandKind $link.TargetPath $link.Arguments $other)-eq 'headless') 'Foreign shortcut changed'
+    Assert ((Sync-WidgetStartupShortcut '' $app $false)-eq 'none') 'Empty path must do nothing'
+    $install=[IO.File]::ReadAllText((Join-Path $appDir 'Install.ps1'),[Text.Encoding]::UTF8)
+    Assert ($install-notmatch 'Set-WidgetStartupShortcut') 'Installer still creates the shortcut unconditionally'
+    Assert ($install.IndexOf('Sync-WidgetStartupShortcut')-gt $install.IndexOf('Register-WidgetSupervisorTask')) 'Shortcut decided before the task registration'
+    Assert ([IO.File]::ReadAllText((Join-Path $appDir 'runtime\start-supervisor.ps1'),[Text.Encoding]::UTF8)-match 'Sync-WidgetStartupShortcut') 'Opening Claude娘 does not sync the shortcut'
+  }
   Case 'Only the five most recent removed pictures are kept' {
     . ([ScriptBlock]::Create([IO.File]::ReadAllText((Join-Path $appDir 'runtime\characters.ps1'),[Text.Encoding]::UTF8)))
     foreach($name in @('Write-WidgetFileAtomic')){. (Import-Function (Join-Path $appDir 'runtime\common.ps1') $name)}
@@ -490,6 +551,36 @@ public static class CnLaunchWindows{
     try{$null=Import-WidgetAudio 'press' (Join-Path $appDir 'assets\press.wav')}catch{$reason=$_.Exception.Message}
     Assert ($reason-like '*转换组件*') 'Missing converter misreported'
   }
+  Case 'Click sounds play on two outputs and the release waits for the press to really start' {
+    . (Import-Function (Join-Path $appDir 'runtime\common.ps1') 'Add-WidgetType')
+    Add-WidgetType -TypeName ClaudeClickPlayer -Path (Join-Path $appDir 'runtime\click-audio.cs') -CacheDirectory (Join-Path $scratch 'types')
+    $file=Join-Path $appDir 'runtime\audio.ps1'
+    foreach($name in @('Read-WidgetPcmWave','New-WidgetAudioClip','Get-WidgetPressRemaining')){. (Import-Function $file $name)}
+    $clip=New-WidgetAudioClip (Join-Path $appDir 'assets\press.wav') 0.5
+    $full=New-WidgetAudioClip (Join-Path $appDir 'assets\press.wav') 1.0
+    Assert ($clip.Rate-eq 44100 -and $clip.Channels-eq 1 -and $clip.Data.Length-eq $full.Data.Length) 'Clip format or length is wrong'
+    $loudest=0;for($i=0;$i-lt $full.Data.Length;$i+=2){$v=[Math]::Abs([int][BitConverter]::ToInt16($full.Data,$i));if($v-gt $loudest){$loudest=$v;$at=$i}}
+    Assert ([Math]::Abs([Math]::Abs([int][BitConverter]::ToInt16($clip.Data,$at))-$loudest/2)-le 1) 'Volume was not applied'
+    # Pending press: keep checking (0.02 s), but give up holding the release after 1 s.
+    $clock=[Diagnostics.Stopwatch]::StartNew()
+    $fake=@{Duration=0.12;Clock=$clock;Player=[pscustomobject]@{Press=[pscustomobject]@{Elapsed=-1}}}
+    Assert ((Get-WidgetPressRemaining $fake)-eq 0.02) 'A press still waiting for the device did not hold the release'
+    $fake.Player.Press.Elapsed=0.05
+    Assert ([Math]::Abs((Get-WidgetPressRemaining $fake)-0.13)-lt 0.0001) 'Release is not timed from the real press start'
+    $fake.Player.Press.Elapsed=-1;$fake.Clock=[pscustomobject]@{Elapsed=[TimeSpan]::FromSeconds(1.5)}
+    Assert ((Get-WidgetPressRemaining $fake)-eq 0) 'Release was held more than 1 s for a stuck press'
+    # Real outputs with a silent clip: both start on their own, then close cleanly.
+    $silent=[ClaudeClickClip]::new([byte[]]::new(8820),44100,1)
+    $player=[ClaudeClickPlayer]::new(30000)
+    try{
+      $player.Press.Play($silent);$player.Release.Play($silent)
+      $wait=[Diagnostics.Stopwatch]::StartNew()
+      while(($player.Press.Elapsed-lt 0 -or $player.Release.Elapsed-lt 0) -and $wait.ElapsedMilliseconds-lt 3000){Start-Sleep -Milliseconds 10}
+      Assert ($player.Press.Elapsed-ge 0 -and $player.Release.Elapsed-ge 0) 'A click output never started'
+      $player.Stop()
+    }finally{$player.Dispose();$player.Wait(2000)}
+    Assert (!$player.Press.IsOpen -and !$player.Release.IsOpen) 'Audio outputs stayed open after closing'
+  }
   Case 'Both native helper sources compile with bundled SDK' {
     $sdk=Join-Path $appDir 'runtime\webview2'
     foreach($name in @('claude-browser','claude-host')){
@@ -534,6 +625,91 @@ public static class CnLaunchWindows{
     }finally{if(!$process.HasExited){$process.Kill()};$process.Dispose()}
     Assert (!(Test-Path -LiteralPath (Join-Path $config.dataDir 'worker-status.json'))) 'Check-only started quota worker'
   }
+  Case 'Update check reads only release tags, follows the chosen range, and keeps its settings' {
+    . (Import-Function (Join-Path $appDir 'runtime\common.ps1') 'Add-WidgetType')
+    Add-WidgetType -TypeName ClaudeNiangUpdate -Path (Join-Path $appDir 'runtime\update-check.cs') -ReferencedAssemblies @('System.Runtime.Serialization','System.Xml') -CacheDirectory (Join-Path $scratch 'types')
+    $page=[ClaudeNiangUpdate]::ReleasesPage
+    $feed='[{"tag_name":"v2.1.0-beta.2","html_url":"'+$page+'/tag/v2.1.0-beta.2","prerelease":true,"draft":false},'+
+      '{"tag_name":"v2.0.1","html_url":"https://example.com/elsewhere","prerelease":false,"draft":false},'+
+      '{"tag_name":"v2.2.0","prerelease":false,"draft":true},{"tag_name":"moved-to-community","prerelease":false,"draft":false},{"tag_name":"v2.0.0","prerelease":false,"draft":false}]'
+    $stable=[ClaudeNiangUpdate]::Evaluate($feed,'2.0.0',$false,1)|ConvertFrom-Json
+    Assert ($stable.ok -and $stable.newer -and $stable.latest-eq '2.0.1' -and !$stable.prerelease) ('Formal range picked '+$stable.latest)
+    Assert ($stable.url-eq ($page+'/tag/v2.0.1')) 'A release link outside the repository was not replaced'
+    $beta=[ClaudeNiangUpdate]::Evaluate($feed,'2.0.0',$true,1)|ConvertFrom-Json
+    Assert ($beta.newer -and $beta.latest-eq '2.1.0-beta.2' -and $beta.prerelease) ('Beta range picked '+$beta.latest)
+    Assert (!([ClaudeNiangUpdate]::Evaluate($feed,'2.0.1',$false,1)|ConvertFrom-Json).newer) 'The current version was offered as an update'
+    Assert (!([ClaudeNiangUpdate]::Evaluate('<html>','2.0.0',$false,1)|ConvertFrom-Json).ok) 'A broken release list was accepted'
+    Assert ([ClaudeNiangUpdate]::Compare('2.1.0','2.1.0-beta.9')-gt 0 -and [ClaudeNiangUpdate]::Compare('2.1.0-beta.2','2.1.0-beta.10')-lt 0) 'Version order'
+    $dir=Join-Path $scratch 'update-settings';$defaults=[ClaudeNiangUpdate]::LoadSettings($dir)
+    Assert ($defaults.AutoCheck -and !$defaults.Beta) 'Defaults must be automatic check on, formal range'
+    [ClaudeNiangUpdate]::SaveSettings($dir,$false,$true);$saved=[ClaudeNiangUpdate]::LoadSettings($dir)
+    Assert (!$saved.AutoCheck -and $saved.Beta) 'Saved settings were not read back'
+  }
+  Case 'The startup check shows one bubble only for a newer release, and nothing when turned off' {
+    . (Import-Function (Join-Path $appDir 'runtime\common.ps1') 'Add-WidgetType')
+    . ([ScriptBlock]::Create([IO.File]::ReadAllText((Join-Path $appDir 'runtime\widget-update.ps1'),[Text.Encoding]::UTF8)))
+    $savedData=$script:dataDir;$script:dataDir=Join-Path $scratch 'update-widget';$null=[IO.Directory]::CreateDirectory($script:dataDir)
+    $script:appVersion='2.0.0';$script:shownNotices=@()
+    function Show-WidgetNotice([string]$Text){$script:shownNotices+=,$Text}
+    $feedFile=Join-Path $scratch 'feed.json'
+    [IO.File]::WriteAllText($feedFile,'[{"tag_name":"v2.1.0","prerelease":false,"draft":false},{"tag_name":"v2.2.0-beta.1","prerelease":true,"draft":false}]',[Text.UTF8Encoding]::new($false))
+    $env:CLAUDE_NIANG_UPDATE_FEED=$feedFile
+    try{
+      Tick-WidgetUpdateCheck $false;Assert ($script:updateCheck.state-eq 'idle') 'Checked before Claude Niang appeared'
+      Tick-WidgetUpdateCheck $true
+      for($i=0;$i-lt 100 -and $script:updateCheck.state-eq 'running';$i++){Start-Sleep -Milliseconds 50;Tick-WidgetUpdateCheck $true}
+      Assert ($script:updateCheck.state-eq 'done') ('Check did not finish: '+$script:updateCheck.state)
+      Assert ($script:shownNotices.Count-eq 1 -and $script:shownNotices[0]-eq "新版本到啦～`n才、才不是特意来告诉你的！") ('Bubble: '+($script:shownNotices-join ' | '))
+      Tick-WidgetUpdateCheck $true;Assert ($script:shownNotices.Count-eq 1) 'Checked again in the same widget run'
+      [ClaudeNiangUpdate]::SaveSettings($script:dataDir,$false,$false)
+      $script:updateCheck=@{state='idle';task=$null};$script:shownNotices=@()
+      Tick-WidgetUpdateCheck $true;Assert ($script:updateCheck.state-eq 'off' -and !$script:shownNotices.Count) 'Checked although automatic check is off'
+    }finally{Remove-Item Env:CLAUDE_NIANG_UPDATE_FEED -ErrorAction SilentlyContinue;$script:dataDir=$savedData}
+  }
+  Case 'The quote editor window loads in the new style and the about menu sits under 显示与位置' {
+    Add-Type -AssemblyName PresentationFramework,PresentationCore,WindowsBase
+    $ui=[IO.File]::ReadAllText((Join-Path $appDir 'runtime\ui-settings.ps1'),[Text.Encoding]::UTF8)
+    $xaml=[regex]::Match($ui,"(?s)\`$editor=\[Windows\.Markup\.XamlReader\]::Parse\(@'\r?\n(.*?)\r?\n'@\)").Groups[1].Value
+    $editor=[Windows.Markup.XamlReader]::Parse($xaml)
+    foreach($name in @('Lines','Feedback','Count','Defaults','Save','Done','Close','Header','Face')){Assert ($editor.FindName($name)) ('Quote editor misses '+$name)}
+    Assert ($editor.WindowStyle-eq 'None' -and $editor.AllowsTransparency) 'Quote editor still uses the system frame'
+    $display=$ui.IndexOf("Add-SettingsSubmenu '显示与位置'");$about=$ui.IndexOf('Add-WidgetUpdateMenu');$version=$ui.IndexOf("New-SettingsText ('Claude 娘 '")
+    Assert ($display-gt 0 -and $about-gt $display -and $about-lt $version) 'The about menu is not right under 显示与位置'
+  }
+  Case 'Usage window compiles and renders both pages from local data without errors' {
+    $dash=Join-Path $scratch 'usage-window';$state=Join-Path $dash 'state';$projects=Join-Path $dash 'claude\projects\E--Work-alpha'
+    $null=[IO.Directory]::CreateDirectory($state);$null=[IO.Directory]::CreateDirectory($projects)
+    $now=[DateTimeOffset]::UtcNow;$ms=$now.ToUnixTimeMilliseconds();$s=$now.ToUnixTimeSeconds()
+    $lines=@(for($i=0;$i-lt 12;$i++){
+      $time=$now.AddDays(-$i).ToString('o')
+      '{"type":"assistant","timestamp":"'+$time+'","cwd":"E:\\Work\\alpha","sessionId":"s'+($i%3)+'","entrypoint":"claude-desktop","isSidechain":false,"message":{"id":"m'+$i+'","model":"claude-opus-5-5","content":[{"type":"text","text":"SECRET"}],"usage":{"input_tokens":'+(10+$i)+',"output_tokens":'+(1000*($i+1))+',"cache_creation_input_tokens":500,"cache_read_input_tokens":40000,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":500},"speed":"standard"}}}'
+    })
+    [IO.File]::WriteAllText((Join-Path $projects 'session.jsonl'),($lines-join "`n")+"`n",[Text.UTF8Encoding]::new($false))
+    Write-WidgetJson (Join-Path $state 'status.json') @{ok=$true;queryOk=$true;source='claude.ai';observedAt=$ms;checkedAt=$ms;planLabel='Max 5x';selectedOrg='org-a';sessionEpoch='e1'
+      orgs=@(@{uuid='org-a';name='Personal <b>bold</b>';planLabel='Max 5x'},@{uuid='org-b';name='Team B';planLabel='Team'})
+      windows=@(@{kind='session';key='session';label='5 小时';used=95;remaining=5;resetsAt=($s+3600)},@{kind='weekly';key='weekly';label='每周';used=20;remaining=80;resetsAt=($s+86400*3)},
+        @{kind='extra';key='extra';label='额外用量';used=25;remaining=75;usedMinor=1250;limitMinor=5000;currency='USD'})
+      credits=@{amountMinor=725;currency='USD';observedAt=$ms}}
+    Write-WidgetJson (Join-Path $state 'org-snapshots.json') @{version=1;sessionEpoch='e1';orgs=@{'org-b'=@{uuid='org-b';observedAt=($ms-7200000);planLabel='Team';windows=@(@{kind='weekly';key='weekly';label='每周';used=40;remaining=60;resetsAt=($s-60)})}}}
+    $config=Join-Path $dash 'installation.json'
+    Write-WidgetJson $config @{dataDir=$state;nodePath=(Get-Command node -ErrorAction Stop).Source}
+    $hostScript=Join-Path $appDir 'runtime\dashboard-host.ps1';$ps=Join-Path $env:WINDIR 'System32\WindowsPowerShell\v1.0\powershell.exe'
+    $check=& $ps -NoProfile -STA -ExecutionPolicy Bypass -File $hostScript -ConfigPath $config -CheckOnly
+    Assert ((($check|Select-Object -Last 1)|ConvertFrom-Json).ok) ('Window components did not load: '+($check-join ' '))
+    $savedConfigDir=$env:CLAUDE_CONFIG_DIR;$env:CLAUDE_CONFIG_DIR=Join-Path $dash 'claude'
+    try{
+      foreach($view in @('overview','ledger-end')){
+        $png=Join-Path $dash ($view+'.png')
+        # The overview opens the way the widget opens it (values passed in); the ledger reads the config.
+        $known=if($view-eq 'overview'){@('-DataDir',$state,'-NodePath',(Get-Command node -ErrorAction Stop).Source,'-Version','9.9.9')}else{@()}
+        $out=& $ps -NoProfile -STA -ExecutionPolicy Bypass -File $hostScript -ConfigPath $config @known -Snapshot $png -View $view -Width 1600 -Height 1200 2>&1
+        Assert ($LASTEXITCODE-eq 0) ("$view failed: "+($out-join ' '))
+        Assert ((Test-Path -LiteralPath $png) -and (Get-Item -LiteralPath $png).Length-gt 20000) ("$view image missing or blank")
+      }
+    }finally{$env:CLAUDE_CONFIG_DIR=$savedConfigDir}
+    $index=[IO.File]::ReadAllText((Join-Path $state 'usage-index.json'))
+    Assert ($index-match '"m11"' -and $index-notmatch 'SECRET') 'Usage index missing records or holding text'
+  }
 }finally{
   $summary=[pscustomobject]@{tests=$results.Count;passed=@($results|Where-Object{$_.passed}).Count;failed=@($results|Where-Object{!$_.passed}).Count;results=$results.ToArray()}
   if($ResultPath){[IO.File]::WriteAllText([IO.Path]::GetFullPath($ResultPath),($summary|ConvertTo-Json -Depth 8),[Text.UTF8Encoding]::new($false))}
@@ -541,7 +717,14 @@ public static class CnLaunchWindows{
   $resolved=[IO.Path]::GetFullPath($scratch)
   if($resolved.StartsWith($tempBase+'\',[StringComparison]::OrdinalIgnoreCase) -and [IO.Path]::GetFileName($resolved)-match '^cn-windows-[a-f0-9]{32}$'){
     # Keep failure evidence in the isolated temp directory; clean only success.
-    if($summary.failed-eq 0){Remove-Item -LiteralPath $resolved -Recurse -Force}else{Write-Host ('Failure details: '+$resolved)}
+    if($summary.failed-eq 0){
+      # WebView2 browser processes can keep their profile lock for a moment after
+      # the window host has exited, so retry briefly; leftover temp files are not a test failure.
+      for($try=1;;$try++){
+        try{Remove-Item -LiteralPath $resolved -Recurse -Force -ErrorAction Stop;break}
+        catch{if($try-ge 20){Write-Warning ('Temp folder still in use, left for later cleanup: '+$resolved);break};Start-Sleep -Milliseconds 500}
+      }
+    }else{Write-Host ('Failure details: '+$resolved)}
   }
 }
 if($summary.failed){exit 1}
